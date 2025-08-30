@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: render-custom-mcp
+    runtime: node
+    repo: https://github.com/FalkorDB/FalkorDB
+    branch: master
+    buildCommand: |
+      cd render-custom
+      npm install
+      npm run build
+    startCommand: |
+      cd render-custom
+      npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: RENDER_API_KEY
+        sync: false # 手動設定 API 金鑰
+      - key: PORT
+        fromService:
+          type: web
+          property: port
